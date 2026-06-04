@@ -1,0 +1,31 @@
+﻿Análise de Métricas de Software - Classe ProcessadorTransacaoComplexa
+
+1. LOC (Lines of Code / Linhas de Código)
+- Total: 85 linhas.
+- Como cheguei à conclusão: Contagem direta do número de linhas do arquivo ProcessadorTransacaoComplexa.java.
+
+2. NOM (Number of Methods / Número de Métodos)
+- Total: 5 métodos principais e 1 construtor (ProcessadorTransacaoComplexa, processarLote, analisarProfundamente, limparCache, calcularTaxa). Se considerarmos a Inner Class e classe anônima, há mais 2 métodos (validar e compare).
+- Como cheguei à conclusão: Contagem de todos os métodos e construtores declarados no escopo desta classe e suas classes aninhadas.
+
+3. Complexidade Ciclomática (CC)
+Mede o número de caminhos independentes. (Base = 1 para cada método + 1 para condicional/laço/&&/catch)
+- ProcessadorTransacaoComplexa (construtor): 1
+- processarLote: 3 (Base 1 + 1 para v != null no filter + 1 para o && v > 0)
+- analisarProfundamente: 8 (Base 1 + 1 do if statusAtivo + 1 do for + 1 do if v > 100 + 1 do while + 1 do if v % 2 + 1 do else if + 1 do bloco catch)
+- limparCache: 2 (Base 1 + 1 do if)
+- calcularTaxa: 1 (Sem desvio)
+- ValidadorInterno.validar (Inner class): 2 (Base 1 + &&)
+- Como cheguei à conclusão: Avaliei cada método e somei as instruções de ramificação (loops, condicionais lógicas, try/catch).
+
+4. WMC (Weighted Methods per Class / Peso dos Métodos por Classe)
+- Total: 15 (ou 17 contando a Inner Class)
+- Como cheguei à conclusão: Somando a complexidade ciclomática dos métodos listados (1 + 3 + 8 + 2 + 1) = 15 na classe principal.
+
+5. DIT (Depth of Inheritance Tree / Profundidade da Árvore de Herança)
+- Total: 2
+- Como cheguei à conclusão: A classe explicitamente estende a classe Thread (que por sua vez estende implicitamente de Object). Logo, possui nível 2 na árvore de herança (Object -> Thread -> ProcessadorTransacaoComplexa).
+
+6. CBO (Coupling Between Object Classes / Acoplamento Entre Classes)
+- Total: Alto.
+- Como cheguei à conclusão: A classe interage e depende de diversas classes e interfaces diferentes: Thread, Serializable, Cloneable, BigDecimal, ArrayList, Collections, Comparator, HashMap, List, Map, Collectors, além da classe aninhada (Inner Class). Diferente das classes anteriores, esta apresenta um nível significativamente mais elevado de dependências estruturais e funcionais.
